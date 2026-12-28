@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>עבריסטה | أكاديمية تعليم اللغة العبرية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --iv-pink: #ec4899;
+      --iv-pink-dark: #db2777;
+      --iv-purple: #8b5cf6;
+      --iv-purple-dark: #7c3aed;
+      --iv-bg: #fdf4f9;
+      --iv-card: #ffffff;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #fdf4ff 100%);
+      min-height: 100vh;
+      color: #1f2937;
+      margin: 0;
+    }
+    .protected-zone {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+    .iv-gradient {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    }
+    .iv-gradient-soft {
+      background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 100%);
+    }
+    .iv-card {
+      background: #ffffff;
+      border: 2px solid #f5d0fe;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.08);
+    }
+    .iv-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .iv-btn:active {
+      transform: scale(0.97);
+    }
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+      opacity: 0.13;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      align-items: center;
+      justify-items: center;
+    }
+    .watermark-text {
+      transform: rotate(-28deg);
+      font-weight: 800;
+      font-size: 14px;
+      color: #db2777;
+      white-space: nowrap;
+    }
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .viewer-shell {
+      width: 100%;
+      max-width: 1120px;
+      height: 92vh;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+    .viewer-shell.is-fullscreen {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .bow-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 300;
+      font-size: 26px;
+      animation: floatUp 1.4s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-110px) scale(1.4) rotate(20deg); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      body * { display: none !important; }
+      body::after {
+        content: "Protected Content — עבריסטה";
+        display: block;
+        text-align: center;
+        padding: 80px;
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="protected-zone">
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-pink-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 cursor-pointer" id="brandLogoBtn">
+        <span class="text-3xl select-none">🎀</span>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text iv-gradient leading-tight">עבריסטה</h1>
+          <p id="headerSubtitle" class="text-[11px] sm:text-xs font-semibold text-purple-600">בית ספר לעברית • أكاديمية العبرية</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="cloudBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">⚡ محلي</span>
+        <button id="langToggleBtn" class="iv-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100">
+          עברית / عربي
+        </button>
+        <button id="switchViewBtn" class="hidden iv-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-pink-200 bg-pink-50 text-pink-700 hover:bg-pink-100">
+        </button>
+        <button id="logoutBtn" class="hidden iv-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main id="app" class="max-w-7xl mx-auto px-4 py-6 pb-16">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- Protected Content Viewer Overlay -->
+  <div id="viewerOverlay" class="viewer-overlay hidden">
+    <div id="viewerShell" class="viewer-shell">
+      <div class="iv-gradient text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="viewerIcon" class="text-2xl">📘</span>
+          <div class="min-w-0">
+            <h3 id="viewerTitle" class="font-extrabold text-sm sm:text-base truncate"></h3>
+            <p id="viewerMeta" class="text-[11px] opacity-90 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="viewerSubmitWaBtn" class="hidden iv-btn px-3 py-1.5 rounded-full bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1 shadow">
+            <span>📲</span>
+            <span id="viewerSubmitWaText">إرسال الواجب</span>
+          </button>
+          <button id="viewerFullscreenBtn" class="iv-btn px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-bold">
+            ⛶ <span id="viewerFullscreenText">ملء الشاشة</span>
+          </button>
+          <button id="viewerCloseBtn" class="iv-btn px-3 py-1.5 rounded-full bg-white/20 hover:bg-red-500 text-white text-xs sm:text-sm font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Content Area + Watermark -->
+      <div id="viewerBody" class="relative flex-1 bg-slate-50 overflow-hidden flex flex-col">
+        <div id="watermarkLayer" class="watermark-layer"></div>
+        <div id="viewerContentMount" class="relative z-10 w-full h-full flex-1 flex flex-col overflow-auto"></div>
+      </div>
+
+      <!-- Optional Homework Score Bar -->
+      <div id="viewerHomeworkBar" class="hidden bg-pink-50 border-t-2 border-pink-200 px-4 py-2.5 flex items-center justify-between gap-2 flex-wrap shrink-0">
+        <div class="flex items-center gap-2">
+          <label id="hwScoreLabel" class="text-xs sm:text-sm font-bold text-pink-800">الدرجة / السكور:</label>
+          <input id="hwScoreInput" type="number" min="0" max="100" value="10" class="w-20 px-2.5 py-1 rounded-lg border-2 border-pink-300 text-center font-bold text-pink-900 bg-white focus:outline-none focus:border-purple-500" />
+          <span id="hwMaxLabel" class="text-xs font-bold text-gray-600">/ 10</span>
+        </div>
+        <button id="hwSendNowBtn" class="iv-btn px-4 py-1.5 rounded-full bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-extrabold shadow">
+          📲 <span id="hwSendNowText">إرسال الحل بالسكور للواتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal (Student Create/Edit, Material Add, Confirm Delete, Code, Deploy Guide) -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div id="modalCard" class="iv-card w-full max-w-xl p-5 sm:p-6 relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 border-b border-pink-100 pb-3">
+        <h3 id="modalTitle" class="text-lg font-extrabold text-purple-800"></h3>
+        <button id="modalCloseBtn" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-red-100 text-gray-600 hover:text-red-600 font-bold">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & CONFIG
+    // =========================================================================
+    const ADMIN_EMAIL = 'ivristaschool@gmail.com';
+    const ADMIN_PASS_DEFAULT = 'Ivrista@2026';
+    const WHATSAPP_NUMBER = '201095786840';
+    const WHATSAPP_DISPLAY = '01095786840';
+    const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+    const STORAGE_KEY = 'ivrista_academy_portal_v1';
+    const DEVICE_KEY = 'ivrista_device_id';
+    const SUPABASE_URL = 'https://fpoympeoaeerqkxhtvpi.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZwb3ltcGVvYWVlcnFreGh0dnBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Nzg4NTUsImV4cCI6MjExNDA1NDg1NX0.N8nflLu-Ccdm01uH9pT1TPREdTJQEUu-m38KHCeB0EQ';
+    const SB_HEADERS = {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json'
+    };
+    let cloudConnected = false;
+
+    function updateCloudBadge() {
+      const el = document.getElementById('cloudBadge');
+      if (!el) return;
+      if (cloudConnected) {
+        el.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700 border border-green-200';
+        el.textContent = session.lang === 'he' ? '☁️ מחובר לענן' : '☁️ متصل أونلاين';
+      } else {
+        el.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
+        el.textContent = session.lang === 'he' ? '⚡ מצב מקומי' : '⚡ وضع محلي';
+      }
+    }
+
+    async function sbFetch(table) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, { headers: SB_HEADERS });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function sbUpsert(table, row, onConflict) {
+      try {
+        const qs = onConflict ? `?on_conflict=${encodeURIComponent(onConflict)}` : '';
+        await fetch(`${SUPABASE_URL}/rest/v1/${table}${qs}`, {
+          method: 'POST',
+          headers: { ...SB_HEADERS, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify(row)
+        });
+      } catch (e) {}
+    }
+
+    async function sbDelete(table, col, val) {
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/${table}?${col}=eq.${encodeURIComponent(val)}`, {
+          method: 'DELETE',
+          headers: SB_HEADERS
+        });
+      } catch (e) {}
+    }
+
+    function studentToDb(st) {
+      return {
+        id: st.id,
+        name: st.name,
+        username: st.username,
+        password: st.password,
+        university: st.university || '',
+        status: st.status || 'student',
+        level: st.level || 'A1',
+        active: st.active !== false,
+        submitted_count: st.submittedCount || 0,
+        device_id: st.deviceId || '',
+        notes: st.notes || ''
+      };
+    }
+
+    function materialToDb(m) {
+      return {
+        id: m.id,
+        title: m.title,
+        folder: m.folder,
+        type: m.type,
+        levels: m.levels || [],
+        usernames: m.usernames || [],
+        content: m.content,
+        max_score: m.maxScore || 10
+      };
+    }
+
+    async function syncFromCloud() {
+      try {
+        const [stus, mats, codes, subs] = await Promise.all([
+          sbFetch('students'),
+          sbFetch('materials'),
+          sbFetch('one_time_codes'),
+          sbFetch('submissions')
+        ]);
+        cloudConnected = true;
+        if (Array.isArray(stus)) {
+          state.students = stus.map(r => ({
+            id: r.id,
+            name: r.name,
+            username: r.username,
+            password: r.password,
+            university: r.university || '',
+            status: r.status || 'student',
+            level: r.level || 'A1',
+            active: r.active !== false,
+            submittedCount: r.submitted_count || 0,
+            deviceId: r.device_id || '',
+            notes: r.notes || ''
+          }));
+        }
+        if (Array.isArray(mats)) {
+          state.materials = mats.map(r => ({
+            id: r.id,
+            title: r.title,
+            folder: r.folder,
+            type: r.type,
+            levels: Array.isArray(r.levels) ? r.levels : [],
+            usernames: Array.isArray(r.usernames) ? r.usernames : [],
+            content: r.content,
+            maxScore: r.max_score || 10,
+            createdAt: (r.created_at || '').slice(0, 10)
+          }));
+        }
+        if (Array.isArray(codes)) {
+          state.oneTimeCodes = codes.map(r => ({
+            code: r.code,
+            username: r.username,
+            used: !!r.used,
+            createdAt: (r.created_at || '').slice(0, 16).replace('T', ' '),
+            usedAt: r.used_at ? r.used_at.slice(0, 16).replace('T', ' ') : ''
+          }));
+        }
+        if (Array.isArray(subs)) {
+          state.submissions = subs.map(r => ({
+            id: r.id,
+            username: r.username,
+            studentName: r.student_name,
+            materialId: r.material_id,
+            materialTitle: r.material_title,
+            score: Number(r.score) || 0,
+            maxScore: Number(r.max_score) || 10,
+            submittedAt: (r.submitted_at || '').slice(0, 16).replace('T', ' ')
+          }));
+        }
+        saveState();
+        updateCloudBadge();
+        render();
+      } catch (e) {
+        cloudConnected = false;
+        updateCloudBadge();
+      }
+    }
+
+    // =========================================================================
+    // TRANSLATIONS (ARABIC / HEBREW)
+    // =========================================================================
+    const I18N = {
+      ar: {
+        subtitle: 'בית ספר לעברית • أكاديمية تعليم اللغة العبرية',
+        langBtn: 'עברית',
+        logout: 'خروج',
+        viewAsStudent: 'معاينة كطالب',
+        backToAdmin: 'رجوع للأدمن',
+        loginTitle: 'تسجيل الدخول إلى עבריסטה',
+        loginSubtitle: 'منصة الطلاب والإدارة • محمية بجلسة واحدة لكل جهاز',
+        tabStudent: 'دخول طالب',
+        tabAdmin: 'دخول الأدمن',
+        usernameLabel: 'اسم المستخدم (Username)',
+        passwordLabel: 'كلمة المرور (Password)',
+        emailLabel: 'البريد الإلكتروني للأدمن',
+        loginBtn: 'دخول للمنصة',
+        deviceSimLabel: 'محاكاة جهاز جديد (للتجربة)',
+        deviceSimHelp: 'جرّبي تفعيل هذا الخيار لرؤية رسالة قفل الجهاز ومولد الأكواد عبر واتساب.',
+        demoTipTitle: 'بيانات التجربة السريعة:',
+        accountDisabled: 'حسابك معطّل حالياً من قبل الإدارة. تواصل عبر واتساب للاستفسار.',
+        invalidCreds: 'بيانات الدخول غير صحيحة. تأكد من الاسم وكلمة المرور.',
+        newDeviceTitle: 'جهاز غير معتمد!',
+        newDeviceDesc: 'هذا الحساب مربوط بجهاز آخر. لفتح الحساب من هذا الجهاز الجديد، اطلب كود تفعيل لمرة واحدة من الإدارة عبر واتساب.',
+        requestCodeWa: 'طلب كود تفعيل عبر واتساب',
+        enterCodeLabel: 'أدخل كود التفعيل (مرة واحدة)',
+        verifyCodeBtn: 'تفعيل الجهاز والدخول',
+        invalidCode: 'الكود غير صحيح أو مستخدم من قبل.',
+        deviceApproved: 'تم اعتماد الجهاز بنجاح! سيتم الدخول تلقائياً لاحقاً من هذا الجهاز.',
+        sessionEndedBanner: 'تم إنهاء الجلسة من الجهاز السابق لأن الحساب فُتح من جهاز آخر.',
+        adminTabs: {
+          students: 'الطلاب والحسابات',
+          materials: 'المحتوى والدروس',
+          codes: 'مولد الأكواد',
+          submissions: 'الواجبات المُسلَّمة',
+          hosting: 'الاستضافة المجانية'
+        },
+        statsStudents: 'إجمالي الطلاب',
+        statsActive: 'الحسابات النشطة',
+        statsMaterials: 'إجمالي الدروس',
+        statsSubmissions: 'واجبات مُسلَّمة',
+        addStudent: 'إنشاء حساب طالب جديد',
+        addMaterial: 'إضافة درس / واجب / امتحان',
+        searchPlaceholder: 'بحث بالاسم أو اليوزر أو الجامعة...',
+        allLevels: 'كل المستويات',
+        colName: 'الطالب',
+        colCreds: 'اليوزر والباسورد',
+        colUniv: 'الجامعة والحالة',
+        colLevel: 'المستوى',
+        colHw: 'الواجبات',
+        colStatus: 'الحالة',
+        colActions: 'إجراءات',
+        studentRole: 'طالب',
+        graduateRole: 'خريج',
+        activeLabel: 'نشط',
+        disabledLabel: 'معطّل',
+        disableBtn: 'تعطيل',
+        enableBtn: 'تفعيل',
+        deleteBtn: 'حذف',
+        copyBtn: 'نسخ',
+        resetDeviceBtn: 'فك الجهاز',
+        genCodeBtn: 'توليد كود',
+        profileBtn: 'بروفيل',
+        folders: {
+          homework: 'الواجبات',
+          exam: 'الامتحانات',
+          study: 'المواد الدراسية'
+        },
+        folderAll: 'الكل',
+        openBtn: 'فتح',
+        openYoutube: 'فتح على يوتيوب',
+        fullscreen: 'ملء الشاشة',
+        exitFullscreen: 'تصغير',
+        sendHwWa: 'إرسال الواجب للواتساب',
+        hwScoreLabel: 'الدرجة / السكور:',
+        hwSendNow: 'إرسال الحل بالسكور للواتساب',
+        submittedBadge: 'تم التسليم',
+        noItems: 'لا يوجد محتوى متاح حالياً في هذا القسم.',
+        studentProfileTitle: 'ملفي الشخصي',
+        univLabel: 'الجامعة:',
+        statusLabel: 'الحالة:',
+        levelLabel: 'المستوى:',
+        hwDoneLabel: 'الواجبات المُسلَّمة:',
+        codeGenTitle: 'مولد أكواد فتح الجهاز لمرة واحدة',
+        codeGenDesc: 'اختر الطالب لتوليد كود صالح لاستخدام واحد فقط. بعد استخدامه، يصبح الجهاز الجديد معتمداً للدخول التلقائي.',
+        selectStudentLabel: 'اختر الطالب:',
+        createCodeBtn: 'توليد كود جديد',
+        sendCodeWa: 'إرسال الكود للطالب واتساب',
+        codeUnused: 'صالح للاستخدام',
+        codeUsed: 'مُستخدم',
+        noCodes: 'لم يتم توليد أكواد بعد.',
+        noSubmissions: 'لا توجد واجبات مُسلَّمة بعد.',
+        hostingTitle: 'تجهيز الاستضافة المجانية (GitHub + Vercel + Supabase)',
+        hostingDesc: 'موقعك يعمل حالياً بكامل المزايا للتجربة الفورية، ويمكنك نسخه احتياطياً أو رفعه مجاناً على GitHub وVercel مع قاعدة بيانات Supabase لحفظ حسابات الطلاب أونلاين.',
+        exportJsonBtn: 'تحميل نسخة احتياطية (JSON)',
+        importJsonBtn: 'استعادة نسخة (JSON)',
+        copySqlBtn: 'نسخ كود SQL لـ Supabase',
+        resetDemoBtn: 'إعادة ضبط البيانات التجريبية',
+        createStudentTitle: 'إنشاء حساب طالب جديد',
+        editStudentTitle: 'تعديل بيانات الطالب',
+        fullNameLabel: 'الاسم الكامل',
+        autoGenPassBtn: 'توليد باسورد تلقائي',
+        saveBtn: 'حفظ',
+        cancelBtn: 'إلغاء',
+        notesLabel: 'ملاحظات (اختياري)',
+        addMaterialTitle: 'إضافة محتوى تعليمي جديد',
+        lessonTitleLabel: 'عنوان الدرس (بدون أي صيغة ملف)',
+        folderLabel: 'القسم (المجلد)',
+        typeLabel: 'نوع المحتوى (لن يظهر اسمه كصيغة للطالب)',
+        assignLevelsLabel: 'اختر المستويات المستهدفة',
+        assignUsersLabel: 'أو حدد طلاباً معينين باليوزر نيم (اختياري)',
+        uploadFileLabel: 'رفع ملف من الجهاز (HTML / PDF / صوت)',
+        pasteHtmlLabel: 'أو الصق كود HTML مباشر',
+        youtubeUrlLabel: 'رابط فيديو يوتيوب',
+        maxScoreLabel: 'الدرجة النهائية للواجب',
+        confirmDeleteTitle: 'تأكيد الحذف النهائي',
+        confirmDeleteDesc: 'هل أنت متأكد من حذف هذا العنصر نهائياً؟ لا يمكن التراجع عن هذا الإجراء.',
+        confirmBtn: 'نعم، احذف',
+        copiedToast: 'تم النسخ!',
+        savedToast: 'تم الحفظ بنجاح!',
+        deletedToast: 'تم الحذف بنجاح!',
+        deviceResetToast: 'تم فك ارتباط الجهاز بنجاح!',
+        hwSentToast: 'تم تسجيل الواجب في بروفايلك وفتح واتساب!',
+        protectionWarn: 'المحتوى محمي — غير مسموح بالنسخ أو التنزيل.',
+        filterAdminStudent: 'معاينة حساب الطالب:',
+        currentDeviceText: 'معرّف الجهاز الحالي:'
+      },
+      he: {
+        subtitle: 'בית ספר לעברית • אקדמיה ללימוד השפה העברית',
+        langBtn: 'العربية',
+        logout: 'יציאה',
+        viewAsStudent: 'תצוגת תלמיד',
+        backToAdmin: 'חזרה למנהל',
+        loginTitle: 'התחברות ל-עבריסטה',
+        loginSubtitle: 'פורטל תלמידים וניהול • מוגן בסשן אחד לכל מכשיר',
+        tabStudent: 'כניסת תלמיד',
+        tabAdmin: 'כניסת מנהלת',
+        usernameLabel: 'שם משתמש (Username)',
+        passwordLabel: 'סיסמה (Password)',
+        emailLabel: 'אימייל מנהלת',
+        loginBtn: 'כניסה למערכת',
+        deviceSimLabel: 'סימולציית מכשיר חדש (לבדיקה)',
+        deviceSimHelp: 'הפעילו כדי לבדוק את נעילת המכשיר ומחולל הקודים בווטסאפ.',
+        demoTipTitle: 'פרטי ניסיון מהיר:',
+        accountDisabled: 'החשבון שלך מושבת כעת על ידי ההנהלה. ניתן לפנות בווטסאפ.',
+        invalidCreds: 'פרטי הכניסה שגויים. בדקו שם משתמש וסיסמה.',
+        newDeviceTitle: 'מכשיר לא מורשה!',
+        newDeviceDesc: 'החשבון מחובר למכשיר אחר. לכניסה ממכשיר זה יש לבקש קוד חד-פעמי מההנהלה בווטסאפ.',
+        requestCodeWa: 'בקשת קוד בווטסאפ',
+        enterCodeLabel: 'הזינו קוד חד-פעמי',
+        verifyCodeBtn: 'אישור מכשיר וכניסה',
+        invalidCode: 'הקוד שגוי או שכבר נעשה בו שימוש.',
+        deviceApproved: 'המכשיר אושר בהצלחה! מעכשיו הכניסה תהיה אוטומטית.',
+        sessionEndedBanner: 'הסשן במכשיר הקודם נסגר כיוון שהחשבון נפתח במכשיר אחר.',
+        adminTabs: {
+          students: 'תלמידים וחשבונות',
+          materials: 'תכנים ושיעורים',
+          codes: 'מחולל קודים',
+          submissions: 'מטלות שהוגשו',
+          hosting: 'אחסון חינמי'
+        },
+        statsStudents: 'סה״כ תלמידים',
+        statsActive: 'חשבונות פעילים',
+        statsMaterials: 'סה״כ תכנים',
+        statsSubmissions: 'מטלות שהוגשו',
+        addStudent: 'יצירת חשבון תלמיד חדש',
+        addMaterial: 'הוספת שיעור / מטלה / מבחן',
+        searchPlaceholder: 'חיפוש לפי שם, משתמש או אוניברסיטה...',
+        allLevels: 'כל הרמות',
+        colName: 'תלמיד',
+        colCreds: 'משתמש וסיסמה',
+        colUniv: 'אוניברסיטה ומצב',
+        colLevel: 'רמה',
+        colHw: 'מטלות',
+        colStatus: 'סטטוס',
+        colActions: 'פעולות',
+        studentRole: 'סטודנט/ית',
+        graduateRole: 'בוגר/ת',
+        activeLabel: 'פעיל',
+        disabledLabel: 'מושבת',
+        disableBtn: 'השבתה',
+        enableBtn: 'הפעלה',
+        deleteBtn: 'מחיקה',
+        copyBtn: 'העתקה',
+        resetDeviceBtn: 'שחרור מכשיר',
+        genCodeBtn: 'יצירת קוד',
+        profileBtn: 'פרופיל',
+        folders: {
+          homework: 'שיעורי בית',
+          exam: 'מבחנים',
+          study: 'חומרי לימוד'
+        },
+        folderAll: 'הכל',
+        openBtn: 'פתיחה',
+        openYoutube: 'פתיחה ביוטיוב',
+        fullscreen: 'מסך מלא',
+        exitFullscreen: 'הקטנה',
+        sendHwWa: 'שליחת מטלה לווטסאפ',
+        hwScoreLabel: 'ציון / ניקוד:',
+        hwSendNow: 'שליחת הפתרון עם הציון לווטסאפ',
+        submittedBadge: 'הוגש',
+        noItems: 'אין תוכן זמין כרגע בתיקייה זו.',
+        studentProfileTitle: 'הפרופיל שלי',
+        univLabel: 'אוניברסיטה:',
+        statusLabel: 'מצב:',
+        levelLabel: 'רמה:',
+        hwDoneLabel: 'מטלות שהוגשו:',
+        codeGenTitle: 'מחולל קודים חד-פעמיים למכשיר',
+        codeGenDesc: 'בחרו תלמיד ליצירת קוד חד-פעמי. לאחר השימוש, המכשיר החדש יאושר לכניסה אוטומטית.',
+        selectStudentLabel: 'בחירת תלמיד:',
+        createCodeBtn: 'יצירת קוד חדש',
+        sendCodeWa: 'שליחת הקוד בווטסאפ',
+        codeUnused: 'זמין לשימוש',
+        codeUsed: 'נוצל',
+        noCodes: 'עדיין לא נוצרו קודים.',
+        noSubmissions: 'עדיין לא הוגשו מטלות.',
+        hostingTitle: 'אחסון חינמי (GitHub + Vercel + Supabase)',
+        hostingDesc: 'האתר פועל כעת במצב מלא לבדיקה. ניתן לגבות או לחבר ל-Supabase חינמי ולפרוס ב-Vercel.',
+        exportJsonBtn: 'הורדת גיבוי (JSON)',
+        importJsonBtn: 'שחזור גיבוי (JSON)',
+        copySqlBtn: 'העתקת קוד SQL ל-Supabase',
+        resetDemoBtn: 'איפוס נתוני הדגמה',
+        createStudentTitle: 'יצירת חשבון תלמיד חדש',
+        editStudentTitle: 'עריכת פרטי תלמיד',
+        fullNameLabel: 'שם מלא',
+        autoGenPassBtn: 'יצירת סיסמה אוטומטית',
+        saveBtn: 'שמירה',
+        cancelBtn: 'ביטול',
+        notesLabel: 'הערות (אופציונלי)',
+        addMaterialTitle: 'הוספת תוכן לימודי חדש',
+        lessonTitleLabel: 'כותרת השיעור (ללא סיומת קובץ)',
+        folderLabel: 'תיקייה',
+        typeLabel: 'סוג התוכן (הסיומת מוסתרת מהתלמידים)',
+        assignLevelsLabel: 'בחירת רמות יעד',
+        assignUsersLabel: 'או בחירת תלמידים מסוימים (אופציונלי)',
+        uploadFileLabel: 'העלאת קובץ מהמחשב (HTML / PDF / אודיו)',
+        pasteHtmlLabel: 'או הדבקת קוד HTML',
+        youtubeUrlLabel: 'קישור ליוטיוב',
+        maxScoreLabel: 'ציון מרבי למטלה',
+        confirmDeleteTitle: 'אישור מחיקה סופית',
+        confirmDeleteDesc: 'האם למחוק פריט זה לצמיתות? פעולה זו אינה הפיכה.',
+        confirmBtn: 'כן, למחוק',
+        copiedToast: 'הועתק בהצלחה!',
+        savedToast: 'נשמר בהצלחה!',
+        deletedToast: 'נמחק בהצלחה!',
+        deviceResetToast: 'המכשיר שוחרר בהצלחה!',
+        hwSentToast: 'המטלה נרשמה בפרופיל ונפתחה בווטסאפ!',
+        protectionWarn: 'התוכן מוגן — אין להעתיק או להוריד.',
+        filterAdminStudent: 'תצוגת חשבון תלמיד:',
+        currentDeviceText: 'מזהה מכשיר נוכחי:'
+      }
+    };
+
+    // =========================================================================
+    // INITIAL SAMPLE DATA
+    // =========================================================================
+    const SAMPLE_HTML_HOMEWORK = `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: Arial, sans-serif; background: #fdf2f8; margin: 0; padding: 18px; color: #1f2937; }
+  .card { background: #fff; border: 2px solid #f472b6; border-radius: 16px; padding: 18px; max-width: 650px; margin: 0 auto 14px; box-shadow: 0 6px 18px rgba(236,72,153,0.12); }
+  h2 { color: #9d174d; margin-top: 0; }
+  .q { margin: 14px 0; padding: 12px; background: #faf5ff; border-radius: 12px; border: 1px solid #d8b4fe; }
+  button.opt { display: block; width: 100%; text-align: right; margin: 6px 0; padding: 10px 12px; border-radius: 10px; border: 2px solid #e9d5ff; background: #fff; font-size: 15px; cursor: pointer; font-weight: bold; }
+  button.opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  button.opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .submit { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  .score { text-align: center; font-size: 20px; font-weight: bold; color: #7e22ce; margin: 10px 0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎀 עבריסטה — תַּרְגִּיל מִלִּים בְּסִיסִיּוֹת (A1)</h2>
+    <p>בַּחֲרוּ אֶת הַתַּרְגּוּם הַנָּכוֹן לְכָל מִלָּה, וְלַחֲצוּ עַל שְׁלִיחָה לְווֹטְסְאַפּ:</p>
+    <div class="q" id="q1">
+      <strong>1. מָה זֶה "שָׁלוֹם"?</strong>
+      <button class="opt" onclick="ans(this,'q1',true)">أهلاً / سلام</button>
+      <button class="opt" onclick="ans(this,'q1',false)">كتاب</button>
+      <button class="opt" onclick="ans(this,'q1',false)">مدرسة</button>
+    </div>
+    <div class="q" id="q2">
+      <strong>2. מָה זֶה "סֵפֶר"?</strong>
+      <button class="opt" onclick="ans(this,'q2',false)">قلم</button>
+      <button class="opt" onclick="ans(this,'q2',true)">كتاب</button>
+      <button class="opt" onclick="ans(this,'q2',false)">بيت</button>
+    </div>
+    <div class="q" id="q3">
+      <strong>3. מָה זֶה "תּוֹדָה"?</strong>
+      <button class="opt" onclick="ans(this,'q3',false)">من فضلك</button>
+      <button class="opt" onclick="ans(this,'q3',false)">صباح الخير</button>
+      <button class="opt" onclick="ans(this,'q3',true)">شكراً</button>
+    </div>
+    <div class="q" id="q4">
+      <strong>4. מָה זֶה "בַּיִת"?</strong>
+      <button class="opt" onclick="ans(this,'q4',true)">بيت</button>
+      <button class="opt" onclick="ans(this,'q4',false)">سيارة</button>
+      <button class="opt" onclick="ans(this,'q4',false)">ماء</button>
+    </div>
+    <div class="score" id="sc">הַצִּיּוּן: 0 / 10</div>
+    <button class="submit" onclick="sendUp()">📲 שְׁלִיחַת הַצִּיּוּן לְמַעֲרֶכֶת וּלְווֹטְסְאַפּ</button>
+  </div>
+<script>
+  const solved = {};
+  let score = 0;
+  function ans(btn, qid, ok) {
+    if (solved[qid]) return;
+    solved[qid] = true;
+    btn.classList.add(ok ? 'correct' : 'wrong');
+    if (ok) score += 2.5;
+    const rounded = Math.round(score);
+    document.getElementById('sc').textContent = 'הַצִּיּוּן: ' + rounded + ' / 10';
+    window.parent.postMessage({ type: 'IVRISTA_SCORE', score: rounded, max: 10 }, '*');
+  }
+  function sendUp() {
+    const rounded = Math.round(score);
+    window.parent.postMessage({ type: 'IVRISTA_SUBMIT_WA', score: rounded, max: 10 }, '*');
+  }
+<\/script>
+</body>
+</html>`;
+
+    const SAMPLE_HTML_EXAM = `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f3ff; margin: 0; padding: 18px; color: #1f2937; }
+  .box { background: #fff; border: 2px solid #8b5cf6; border-radius: 16px; padding: 18px; max-width: 650px; margin: auto; }
+  h2 { color: #6d28d9; margin-top: 0; }
+  .item { margin: 12px 0; padding: 12px; background: #fdf4ff; border-radius: 10px; }
+  label { display: block; margin: 5px 0; cursor: pointer; font-weight: bold; }
+  button { width: 100%; padding: 12px; background: #7c3aed; color: #fff; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; }
+  #res { text-align: center; font-size: 18px; font-weight: bold; margin-top: 12px; color: #15803d; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h2>📝 מִבְחָן קָצָר — A1</h2>
+    <div class="item">
+      <strong>1. אֵיךְ אוֹמְרִים "أני طالب" בְּעִבְרִית?</strong>
+      <label><input type="radio" name="q1" value="1"> אֲנִי תַּלְמִיד</label>
+      <label><input type="radio" name="q1" value="0"> אֲנִי מוֹרָה</label>
+    </div>
+    <div class="item">
+      <strong>2. מָה הַמִּלָּה הַנְּכוֹנָה לְ"صباح الخير"?</strong>
+      <label><input type="radio" name="q2" value="0"> לַיְלָה טוֹב</label>
+      <label><input type="radio" name="q2" value="1"> בּוֹקֶר טוֹב</label>
+    </div>
+    <button onclick="grade()">בְּדִיקַת תְּשׁוּבוֹת</button>
+    <div id="res"></div>
+  </div>
+<script>
+  function grade() {
+    let s = 0;
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    if (q1 && q1.value === '1') s += 5;
+    if (q2 && q2.value === '1') s += 5;
+    document.getElementById('res').textContent = 'הַתּוֹצָאָה: ' + s + ' / 10';
+    window.parent.postMessage({ type: 'IVRISTA_SCORE', score: s, max: 10 }, '*');
+  }
+<\/script>
+</body>
+</html>`;
+
+    const SAMPLE_HTML_STUDY = `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; background: #fff; padding: 20px; color: #1f2937; }
+  h2 { color: #db2777; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { border: 2px solid #fbcfe8; padding: 12px; text-align: center; font-size: 16px; }
+  th { background: #fce7f3; color: #9d174d; }
+</style>
+</head>
+<body>
+  <h2>📖 מִלּוֹן יְסוֹד — אָלֶף־בֵּית וְשִׁיחָה (A1)</h2>
+  <table>
+    <tr><th>עִבְרִית</th><th>العربية</th></tr>
+    <tr><td>שָׁלוֹם</td><td>أهلاً / سلام</td></tr>
+    <tr><td>בּוֹקֶר טוֹב</td><td>صباح الخير</td></tr>
+    <tr><td>תּוֹדָה רַבָּה</td><td>شكراً جزيلاً</td></tr>
+    <tr><td>סְלִיחָה</td><td>عفواً / آسف</td></tr>
+    <tr><td>לְהִתְרָאוֹת</td><td>إلى اللقاء</td></tr>
+  </table>
+</body>
+</html>`;
+
+    function getDefaultState() {
+      return {
+        students: [
+          {
+            id: 'stu_1',
+            name: 'سارة أحمد',
+            username: 'sara_a1',
+            password: 'Iv' + '8429',
+            university: 'جامعة عين شمس',
+            status: 'student',
+            level: 'A1',
+            active: true,
+            submittedCount: 2,
+            deviceId: getOrCreateDeviceId(),
+            notes: 'مجتهدة جداً'
+          },
+          {
+            id: 'stu_2',
+            name: 'مريم خالد',
+            username: 'mariam_b1',
+            password: 'Iv' + '5317',
+            university: 'جامعة القاهرة',
+            status: 'graduate',
+            level: 'B1',
+            active: true,
+            submittedCount: 4,
+            deviceId: 'DEV-OTHER-PHONE-99',
+            notes: 'خريجة قسم اللغة العبرية'
+          },
+          {
+            id: 'stu_3',
+            name: 'يوسف محمود',
+            username: 'youssef_a2',
+            password: 'Iv' + '2946',
+            university: 'جامعة الإسكندرية',
+            status: 'student',
+            level: 'A2',
+            active: false,
+            submittedCount: 1,
+            deviceId: 'DEV-YOUSSEF-12',
+            notes: 'تم تعطيل الحساب مؤقتاً لإجازة الامتحانات'
+          }
+        ],
+        materials: [
+          {
+            id: 'mat_1',
+            title: 'واجب الكلمات الأساسية — الدرس الأول',
+            folder: 'homework',
+            type: 'html',
+            levels: ['A1'],
+            usernames: [],
+            content: SAMPLE_HTML_HOMEWORK,
+            maxScore: 10,
+            createdAt: '2026-12-26'
+          },
+          {
+            id: 'mat_2',
+            title: 'امتحان قصير — التعارف والتحيات',
+            folder: 'exam',
+            type: 'html',
+            levels: ['A1'],
+            usernames: [],
+            content: SAMPLE_HTML_EXAM,
+            maxScore: 10,
+            createdAt: '2026-12-27'
+          },
+          {
+            id: 'mat_3',
+            title: 'ملخص الكلمات الأساسية للتحية',
+            folder: 'study',
+            type: 'html',
+            levels: ['A1', 'A2'],
+            usernames: [],
+            content: SAMPLE_HTML_STUDY,
+            maxScore: 0,
+            createdAt: '2026-12-25'
+          },
+          {
+            id: 'mat_4',
+            title: 'شرح الأفعال في الزمن الماضي (فيديو)',
+            folder: 'study',
+            type: 'youtube',
+            levels: ['A1', 'B1'],
+            usernames: [],
+            content: 'https://www.youtube.com/results?search_query=learn+hebrew+basics',
+            maxScore: 0,
+            createdAt: '2026-12-28'
+          }
+        ],
+        oneTimeCodes: [
+          {
+            code: 'IVR-4821',
+            username: 'mariam_b1',
+            createdAt: '2026-12-28 14:30',
+            used: false
+          }
+        ],
+        submissions: [
+          {
+            id: 'sub_1',
+            username: 'sara_a1',
+            studentName: 'سارة أحمد',
+            materialId: 'mat_1',
+            materialTitle: 'واجب الكلمات الأساسية — الدرس الأول',
+            score: 10,
+            maxScore: 10,
+            submittedAt: '2026-12-27 18:10'
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // STATE HELPERS (safe localStorage)
+    // =========================================================================
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_KEY);
+        if (!id) {
+          id = 'DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+          localStorage.setItem(DEVICE_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'DEV-SESSION-1';
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.materials)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let session = {
+      role: 'guest', // 'guest' | 'admin' | 'student'
+      lang: 'ar',
+      loginTab: 'student',
+      adminTab: 'students',
+      studentFolder: 'all',
+      currentUsername: null,
+      previewStudentUsername: null,
+      pendingNewDeviceUser: null,
+      searchQuery: '',
+      levelFilter: 'ALL',
+      simulateNewDevice: false,
+      activeMaterial: null,
+      currentScore: 0
+    };
+
+    function t() { return I18N[session.lang]; }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t().copiedToast)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(t().copiedToast);
+    }
+
+    function generatePassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      let p = 'Iv#';
+      for (let i = 0; i < 6; i++) p += chars[Math.floor(Math.random() * chars.length)];
+      return p;
+    }
+
+    function generateOneTimeCode() {
+      return 'IVR-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function spawnBows() {
+      const icons = ['🎀', '🌸', '✨', '💖', '🌷'];
+      for (let i = 0; i < 9; i++) {
+        const span = document.createElement('span');
+        span.className = 'bow-float';
+        span.textContent = icons[i % icons.length];
+        span.style.left = (15 + Math.random() * 70) + 'vw';
+        span.style.top = (65 + Math.random() * 20) + 'vh';
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1450);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function nowStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' +
+             String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function typeBadge(type) {
+      if (type === 'html') return { icon: '📘', color: 'bg-pink-100 text-pink-700 border-pink-200' };
+      if (type === 'pdf') return { icon: '📕', color: 'bg-red-100 text-red-700 border-red-200' };
+      if (type === 'record') return { icon: '🎧', color: 'bg-purple-100 text-purple-700 border-purple-200' };
+      return { icon: '▶️', color: 'bg-rose-100 text-rose-700 border-rose-200' };
+    }
+
+    // =========================================================================
+    // PROTECTION LAYER (No right-click, no save/print/devtools shortcuts)
+    // =========================================================================
+    document.addEventListener('contextmenu', e => {
+      if (session.role === 'student' || !document.getElementById('viewerOverlay').classList.contains('hidden')) {
+        e.preventDefault();
+        showToast(t().protectionWarn);
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].includes(k)) {
+        e.preventDefault();
+        showToast(t().protectionWarn);
+      }
+      if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))) {
+        e.preventDefault();
+        showToast(t().protectionWarn);
+      }
+    });
+
+    // Listen to postMessage from interactive HTML lessons/homeworks
+    window.addEventListener('message', e => {
+      const data = e.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'IVRISTA_SCORE' || data.type === 'IVRISTA_SUBMIT_WA') {
+        if (typeof data.score === 'number') {
+          session.currentScore = data.score;
+          const inp = document.getElementById('hwScoreInput');
+          if (inp) inp.value = data.score;
+        }
+        if (data.type === 'IVRISTA_SUBMIT_WA') {
+          submitHomeworkToWhatsApp();
+        }
+      }
+    });
+
+    // =========================================================================
+    // RENDERING HEADER & ROOT
+    // =========================================================================
+    function syncHeader() {
+      const lang = session.lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = 'rtl';
+      document.getElementById('headerSubtitle').textContent = t().subtitle;
+      document.getElementById('langToggleBtn').textContent = t().langBtn;
+      updateCloudBadge();
+
+      const switchBtn = document.getElementById('switchViewBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      if (session.role === 'guest') {
+        switchBtn.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+      } else {
+        logoutBtn.classList.remove('hidden');
+        logoutBtn.textContent = t().logout;
+        if (session.role === 'admin') {
+          switchBtn.classList.remove('hidden');
+          switchBtn.textContent = session.previewStudentUsername ? ('🛠️ ' + t().backToAdmin) : ('👁️ ' + t().viewAsStudent);
+        } else {
+          switchBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function render() {
+      syncHeader();
+      const app = document.getElementById('app');
+      if (session.role === 'guest') {
+        app.innerHTML = renderLoginView();
+        bindLoginEvents();
+      } else if (session.role === 'admin' && !session.previewStudentUsername) {
+        app.innerHTML = renderAdminView();
+        bindAdminEvents();
+      } else {
+        const uname = session.role === 'admin' ? session.previewStudentUsername : session.currentUsername;
+        const student = state.students.find(s => s.username === uname) || state.students[0];
+        app.innerHTML = renderStudentView(student, session.role === 'admin');
+        bindStudentEvents(student);
+      }
+    }
+
+    // =========================================================================
+    // LOGIN VIEW (WITH NEW DEVICE LOCK & ONE-TIME CODE VERIFICATION)
+    // =========================================================================
+    function renderLoginView() {
+      const pending = session.pendingNewDeviceUser;
+      if (pending) {
+        const stu = state.students.find(s => s.username === pending);
+        const deviceId = getOrCreateDeviceId() + (session.simulateNewDevice ? '-NEW' : '');
+        const waMsg = encodeURIComponent(
+          `مرحباً أكاديمية עבריסטה 🎀\nأطلب كود تفعيل لمرة واحدة للدخول من جهاز جديد.\nالاسم: ${stu ? stu.name : pending}\nاليوزر: ${pending}\nمعرّف الجهاز: ${deviceId}`
+        );
+        return `
+          <div class="max-w-md mx-auto mt-6 iv-card p-6 text-center">
+            <div class="text-5xl mb-3">🔐</div>
+            <h2 class="text-xl font-extrabold text-rose-600 mb-2">${t().newDeviceTitle}</h2>
+            <p class="text-sm text-gray-600 mb-4 leading-relaxed">${t().newDeviceDesc}</p>
+            <div class="bg-pink-50 border border-pink-200 rounded-xl p-3 text-xs text-gray-700 mb-4 text-right space-y-1">
+              <div><strong>${t().usernameLabel}:</strong> ${escapeHtml(pending)}</div>
+              <div><strong>${t().currentDeviceText}</strong> <span class="font-mono">${escapeHtml(deviceId)}</span></div>
+            </div>
+            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener"
+               class="iv-btn w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-extrabold mb-4 shadow">
+              <span>📲</span> ${t().requestCodeWa} (${WHATSAPP_DISPLAY})
+            </a>
+            <div class="text-right mb-2">
+              <label class="block text-xs font-bold text-purple-800 mb-1">${t().enterCodeLabel}</label>
+              <input id="deviceCodeInput" type="text" placeholder="IVR-XXXX" class="w-full px-4 py-2.5 rounded-xl border-2 border-purple-200 text-center font-mono font-bold text-lg uppercase focus:outline-none focus:border-pink-500" />
+            </div>
+            <button id="verifyDeviceCodeBtn" class="iv-btn w-full py-3 rounded-xl iv-gradient text-white font-extrabold shadow mb-2">${t().verifyCodeBtn}</button>
+            <button id="cancelNewDeviceBtn" class="iv-btn w-full py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm">${t().cancelBtn}</button>
+          </div>
+        `;
+      }
+
+      const isStu = session.loginTab === 'student';
+      return `
+        <div class="max-w-md mx-auto mt-4 sm:mt-8 iv-card p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <div class="text-5xl mb-2 cursor-pointer" id="loginBowIcon">🎀</div>
+            <h2 class="text-2xl font-extrabold text-transparent bg-clip-text iv-gradient">${t().loginTitle}</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">${t().loginSubtitle}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-pink-50 border border-pink-100 mb-5">
+            <button id="tabStuBtn" class="py-2 rounded-xl text-sm font-extrabold transition ${isStu ? 'iv-gradient text-white shadow' : 'text-pink-700'}">${t().tabStudent}</button>
+            <button id="tabAdmBtn" class="py-2 rounded-xl text-sm font-extrabold transition ${!isStu ? 'iv-gradient text-white shadow' : 'text-purple-700'}">${t().tabAdmin}</button>
+          </div>
+
+          <form id="loginForm" class="space-y-4">
+            ${isStu ? `
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">${t().usernameLabel}</label>
+                <input id="loginUsername" type="text" required placeholder="sara_a1" class="w-full px-4 py-2.5 rounded-xl border-2 border-pink-200 focus:outline-none focus:border-purple-500 font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">${t().passwordLabel}</label>
+                <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border-2 border-pink-200 focus:outline-none focus:border-purple-500 font-semibold" />
+              </div>
+              <label class="flex items-start gap-2 bg-purple-50 p-3 rounded-xl border border-purple-100 cursor-pointer">
+                <input id="simNewDevCheck" type="checkbox" ${session.simulateNewDevice ? 'checked' : ''} class="mt-1 accent-purple-600" />
+                <span class="text-xs text-purple-800 leading-snug">
+                  <strong>${t().deviceSimLabel}</strong><br />
+                  <span class="opacity-80">${t().deviceSimHelp}</span>
+                </span>
+              </label>
+            ` : `
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">${t().emailLabel}</label>
+                <input id="adminEmail" type="email" required value="${ADMIN_EMAIL}" class="w-full px-4 py-2.5 rounded-xl border-2 border-purple-200 focus:outline-none focus:border-pink-500 font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">${t().passwordLabel}</label>
+                <input id="adminPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border-2 border-purple-200 focus:outline-none focus:border-pink-500 font-semibold" />
+              </div>
+            `}
+            <button type="submit" class="iv-btn w-full py-3 rounded-xl iv-gradient text-white font-extrabold text-base shadow-lg">
+              ${t().loginBtn}
+            </button>
+          </form>
+
+          <div class="mt-6 bg-pink-50/70 border border-pink-200 rounded-xl p-3 text-xs text-gray-700 space-y-1.5">
+            <div class="font-extrabold text-pink-700">${t().demoTipTitle}</div>
+            <div class="flex items-center justify-between gap-2">
+              <span><strong>Admin:</strong> ${ADMIN_EMAIL} / <span class="font-mono">${ADMIN_PASS_DEFAULT}</span></span>
+              <button type="button" id="quickAdminBtn" class="px-2 py-0.5 rounded bg-purple-600 text-white font-bold text-[11px]">دخول</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span><strong>Student (A1):</strong> sara_a1 / <span class="font-mono">${escapeHtml(state.students[0] ? state.students[0].password : '')}</span></span>
+              <button type="button" id="quickStudentBtn" class="px-2 py-0.5 rounded bg-pink-600 text-white font-bold text-[11px]">دخول</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindLoginEvents() {
+      const pending = session.pendingNewDeviceUser;
+      if (pending) {
+        document.getElementById('cancelNewDeviceBtn').addEventListener('click', () => {
+          session.pendingNewDeviceUser = null;
+          render();
+        });
+        document.getElementById('verifyDeviceCodeBtn').addEventListener('click', () => {
+          const codeVal = document.getElementById('deviceCodeInput').value.trim().toUpperCase();
+          const codeObj = state.oneTimeCodes.find(c => c.code === codeVal && c.username === pending && !c.used);
+          if (!codeObj) {
+            showToast(t().invalidCode);
+            return;
+          }
+          codeObj.used = true;
+          codeObj.usedAt = nowStr();
+          const stu = state.students.find(s => s.username === pending);
+          if (stu) {
+            stu.deviceId = getOrCreateDeviceId() + (session.simulateNewDevice ? '-NEW' : '');
+            stu.activeSessionToken = 'SES-' + Date.now();
+          }
+          saveState();
+          sbUpsert('one_time_codes', { code: codeObj.code, username: codeObj.username, used: true, used_at: new Date().toISOString() }, 'code');
+          if (stu) sbUpsert('students', studentToDb(stu), 'id');
+          session.role = 'student';
+          session.currentUsername = pending;
+          session.pendingNewDeviceUser = null;
+          session.simulateNewDevice = false;
+          spawnBows();
+          showToast(t().deviceApproved);
+          render();
+        });
+        return;
+      }
+
+      document.getElementById('loginBowIcon').addEventListener('click', spawnBows);
+      document.getElementById('tabStuBtn').addEventListener('click', () => { session.loginTab = 'student'; render(); });
+      document.getElementById('tabAdmBtn').addEventListener('click', () => { session.loginTab = 'admin'; render(); });
+
+      const simCheck = document.getElementById('simNewDevCheck');
+      if (simCheck) simCheck.addEventListener('change', e => { session.simulateNewDevice = e.target.checked; });
+
+      document.getElementById('quickAdminBtn').addEventListener('click', () => {
+        session.role = 'admin';
+        session.previewStudentUsername = null;
+        spawnBows();
+        render();
+      });
+
+      document.getElementById('quickStudentBtn').addEventListener('click', () => {
+        const s = state.students[0];
+        if (!s) return;
+        if (!s.active) { showToast(t().accountDisabled); return; }
+        if (session.simulateNewDevice) {
+          session.pendingNewDeviceUser = s.username;
+          render();
+          return;
+        }
+        s.deviceId = getOrCreateDeviceId();
+        saveState();
+        session.role = 'student';
+        session.currentUsername = s.username;
+        spawnBows();
+        render();
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (session.loginTab === 'admin') {
+          const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+          const pass = document.getElementById('adminPassword').value;
+          if (email === ADMIN_EMAIL && pass === ADMIN_PASS_DEFAULT) {
+            session.role = 'admin';
+            session.previewStudentUsername = null;
+            spawnBows();
+            render();
+          } else {
+            showToast(t().invalidCreds);
+          }
+        } else {
+          const uname = document.getElementById('loginUsername').value.trim();
+          const pass = document.getElementById('loginPassword').value.trim();
+          const stu = state.students.find(s => s.username.toLowerCase() === uname.toLowerCase() && s.password === pass);
+          if (!stu) { showToast(t().invalidCreds); return; }
+          if (!stu.active) { showToast(t().accountDisabled); return; }
+          const currentDev = getOrCreateDeviceId() + (session.simulateNewDevice ? '-NEW' : '');
+          if (stu.deviceId && stu.deviceId !== currentDev) {
+            session.pendingNewDeviceUser = stu.username;
+            render();
+            return;
+          }
+          stu.deviceId = currentDev;
+          stu.activeSessionToken = 'SES-' + Date.now();
+          saveState();
+          sbUpsert('students', studentToDb(stu), 'id');
+          session.role = 'student';
+          session.currentUsername = stu.username;
+          spawnBows();
+          render();
+        }
+      });
+    }
+
+    // =========================================================================
+    // ADMIN DASHBOARD
+    // =========================================================================
+    function renderAdminView() {
+      const totalStu = state.students.length;
+      const activeStu = state.students.filter(s => s.active).length;
+      const totalMat = state.materials.length;
+      const totalSub = state.submissions.length;
+
+      const tabs = [
+        { id: 'students', icon: '👥', label: t().adminTabs.students },
+        { id: 'materials', icon: '📚', label: t().adminTabs.materials },
+        { id: 'codes', icon: '🔑', label: t().adminTabs.codes },
+        { id: 'submissions', icon: '✅', label: t().adminTabs.submissions },
+        { id: 'hosting', icon: '☁️', label: t().adminTabs.hosting }
+      ];
+
+      let tabContent = '';
+      if (session.adminTab === 'students') tabContent = renderAdminStudentsTab();
+      else if (session.adminTab === 'materials') tabContent = renderAdminMaterialsTab();
+      else if (session.adminTab === 'codes') tabContent = renderAdminCodesTab();
+      else if (session.adminTab === 'submissions') tabContent = renderAdminSubmissionsTab();
+      else tabContent = renderAdminHostingTab();
+
+      return `
+        <div class="space-y-5">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="iv-card p-4 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-pink-100 text-2xl flex items-center justify-center">👥</div>
+              <div>
+                <div class="text-2xl font-extrabold text-pink-700">${totalStu}</div>
+                <div class="text-xs font-bold text-gray-500">${t().statsStudents}</div>
+              </div>
+            </div>
+            <div class="iv-card p-4 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-green-100 text-2xl flex items-center justify-center">🟢</div>
+              <div>
+                <div class="text-2xl font-extrabold text-green-700">${activeStu}</div>
+                <div class="text-xs font-bold text-gray-500">${t().statsActive}</div>
+              </div>
+            </div>
+            <div class="iv-card p-4 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-purple-100 text-2xl flex items-center justify-center">📚</div>
+              <div>
+                <div class="text-2xl font-extrabold text-purple-700">${totalMat}</div>
+                <div class="text-xs font-bold text-gray-500">${t().statsMaterials}</div>
+              </div>
+            </div>
+            <div class="iv-card p-4 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center">🏆</div>
+              <div>
+                <div class="text-2xl font-extrabold text-amber-600">${totalSub}</div>
+                <div class="text-xs font-bold text-gray-500">${t().statsSubmissions}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${tabs.map(tb => `
+              <button data-admin-tab="${tb.id}" class="iv-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1.5 border-2 ${
+                session.adminTab === tb.id
+                  ? 'iv-gradient text-white border-transparent shadow-md'
+                  : 'bg-white text-purple-800 border-pink-100 hover:bg-pink-50'
+              }">
+                <span>${tb.icon}</span> ${tb.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${tabContent}
+        </div>
+      `;
+    }
+
+    function renderAdminStudentsTab() {
+      const q = session.searchQuery.trim().toLowerCase();
+      const filtered = state.students.filter(s => {
+        const matchLevel = session.levelFilter === 'ALL' || s.level === session.levelFilter;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.username.toLowerCase().includes(q) || (s.university || '').toLowerCase().includes(q);
+        return matchLevel && matchQ;
+      });
+
+      return `
+        <div class="iv-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+              <input id="stuSearchInput" type="text" value="${escapeHtml(session.searchQuery)}" placeholder="${t().searchPlaceholder}"
+                class="flex-1 min-w-[180px] px-4 py-2 rounded-xl border-2 border-pink-200 text-sm focus:outline-none focus:border-purple-500" />
+              <select id="stuLevelFilter" class="px-3 py-2 rounded-xl border-2 border-purple-200 text-sm font-bold text-purple-800 bg-white">
+                <option value="ALL" ${session.levelFilter === 'ALL' ? 'selected' : ''}>${t().allLevels}</option>
+                ${LEVELS.map(lv => `<option value="${lv}" ${session.levelFilter === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+              </select>
+            </div>
+            <button id="openAddStudentBtn" class="iv-btn px-4 py-2.5 rounded-xl iv-gradient text-white text-sm font-extrabold shadow flex items-center gap-1.5">
+              <span>➕</span> ${t().addStudent}
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right border-collapse">
+              <thead>
+                <tr class="bg-pink-50 text-pink-900 border-b-2 border-pink-200">
+                  <th class="p-3 rounded-tr-xl">${t().colName}</th>
+                  <th class="p-3">${t().colCreds}</th>
+                  <th class="p-3">${t().colUniv}</th>
+                  <th class="p-3">${t().colLevel}</th>
+                  <th class="p-3">${t().colHw}</th>
+                  <th class="p-3">${t().colStatus}</th>
+                  <th class="p-3 rounded-tl-xl">${t().colActions}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100">
+                ${filtered.map(s => `
+                  <tr class="hover:bg-purple-50/40">
+                    <td class="p-3">
+                      <div class="font-extrabold text-gray-800">${escapeHtml(s.name)}</div>
+                      <div class="text-[11px] text-gray-400 font-mono truncate max-w-[160px]" title="${escapeHtml(s.deviceId || '')}">📱 ${escapeHtml(s.deviceId || '—')}</div>
+                    </td>
+                    <td class="p-3">
+                      <div class="flex items-center gap-1">
+                        <span class="font-mono font-bold text-purple-700">${escapeHtml(s.username)}</span>
+                        <button data-copy="${escapeHtml(s.username)}" class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 font-bold">${t().copyBtn}</button>
+                      </div>
+                      <div class="flex items-center gap-1 mt-0.5">
+                        <span class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded text-gray-800">${escapeHtml(s.password)}</span>
+                        <button data-copy="${escapeHtml('User: ' + s.username + ' | Pass: ' + s.password)}" class="text-[10px] px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 font-bold">${t().copyBtn}</button>
+                      </div>
+                    </td>
+                    <td class="p-3">
+                      <div class="font-semibold text-gray-700">${escapeHtml(s.university || '—')}</div>
+                      <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${s.status === 'graduate' ? 'bg-indigo-100 text-indigo-700' : 'bg-sky-100 text-sky-700'}">
+                        ${s.status === 'graduate' ? t().graduateRole : t().studentRole}
+                      </span>
+                    </td>
+                    <td class="p-3">
+                      <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold text-xs">${s.level}</span>
+                    </td>
+                    <td class="p-3 font-extrabold text-amber-600 text-center">
+                      ${s.submittedCount || 0} 🏆
+                    </td>
+                    <td class="p-3">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${s.active ? 'bg-green-100 text-green-700' : 'bg-rose-100 text-rose-700'}">
+                        ${s.active ? t().activeLabel : t().disabledLabel}
+                      </span>
+                    </td>
+                    <td class="p-3">
+                      <div class="flex flex-wrap gap-1.5">
+                        <button data-preview-stu="${escapeHtml(s.username)}" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-bold hover:bg-sky-200">${t().profileBtn}</button>
+                        <button data-toggle-stu="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg ${s.active ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-green-100 text-green-700 hover:bg-green-200'} text-xs font-bold">
+                          ${s.active ? t().disableBtn : t().enableBtn}
+                        </button>
+                        <button data-reset-dev="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold hover:bg-purple-200">${t().resetDeviceBtn}</button>
+                        <button data-edit-stu="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold hover:bg-gray-200">✏️</button>
+                        <button data-del-stu="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">${t().deleteBtn}</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminMaterialsTab() {
+      return `
+        <div class="iv-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg font-extrabold text-purple-800">${t().adminTabs.materials}</h3>
+            <button id="openAddMaterialBtn" class="iv-btn px-4 py-2.5 rounded-xl iv-gradient text-white text-sm font-extrabold shadow flex items-center gap-1.5">
+              <span>➕</span> ${t().addMaterial}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.materials.map(m => {
+              const b = typeBadge(m.type);
+              return `
+                <div class="rounded-2xl border-2 border-pink-100 bg-white p-4 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                      <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-2xl shrink-0 ${b.color}">${b.icon}</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">${t().folders[m.folder]}</span>
+                    </div>
+                    <h4 class="font-extrabold text-gray-800 text-base leading-snug mb-2">${escapeHtml(m.title)}</h4>
+                    <div class="flex flex-wrap gap-1 mb-1">
+                      ${(m.levels || []).map(lv => `<span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[11px] font-extrabold">${lv}</span>`).join('')}
+                      ${(m.usernames || []).map(u => `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">👤 ${escapeHtml(u)}</span>`).join('')}
+                    </div>
+                    <div class="text-[11px] text-gray-400">${escapeHtml(m.createdAt || '')}</div>
+                  </div>
+                  <div class="flex items-center gap-2 pt-2 border-t border-pink-50">
+                    <button data-open-mat="${escapeHtml(m.id)}" class="iv-btn flex-1 py-2 rounded-xl iv-gradient-soft text-purple-800 font-extrabold text-xs">
+                      ${m.type === 'youtube' ? t().openYoutube : t().openBtn}
+                    </button>
+                    <button data-del-mat="${escapeHtml(m.id)}" class="iv-btn px-3 py-2 rounded-xl bg-rose-100 text-rose-700 font-bold text-xs">${t().deleteBtn}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminCodesTab() {
+      return `
+        <div class="iv-card p-5 space-y-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-purple-800 mb-1">🔑 ${t().codeGenTitle}</h3>
+            <p class="text-sm text-gray-600">${t().codeGenDesc}</p>
+          </div>
+          <div class="flex flex-wrap items-end gap-3 bg-purple-50 p-4 rounded-2xl border border-purple-200">
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-xs font-bold text-purple-800 mb-1">${t().selectStudentLabel}</label>
+              <select id="codeStudentSelect" class="w-full px-3 py-2.5 rounded-xl border-2 border-purple-200 bg-white font-bold text-sm">
+                ${state.students.map(s => `<option value="${escapeHtml(s.username)}">${escapeHtml(s.name)} (${escapeHtml(s.username)} - ${s.level})</option>`).join('')}
+              </select>
+            </div>
+            <button id="generateOneTimeCodeBtn" class="iv-btn px-5 py-2.5 rounded-xl iv-gradient text-white font-extrabold text-sm shadow">
+              ⚡ ${t().createCodeBtn}
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            ${state.oneTimeCodes.length === 0 ? `<p class="text-sm text-gray-500 text-center py-4">${t().noCodes}</p>` :
+              state.oneTimeCodes.slice().reverse().map(c => {
+                const stu = state.students.find(s => s.username === c.username);
+                const waText = encodeURIComponent(`مرحباً ${stu ? stu.name : c.username} 🎀\nكود تفعيل الجهاز الجديد (صالح لمرة واحدة):\n${c.code}\nبعد إدخاله سيصبح جهازك معتمداً للدخول التلقائي.`);
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl border-2 ${c.used ? 'bg-gray-50 border-gray-200 opacity-70' : 'bg-white border-pink-200'}">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono font-extrabold text-lg text-purple-700">${escapeHtml(c.code)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${c.used ? 'bg-gray-200 text-gray-600' : 'bg-green-100 text-green-700'}">
+                          ${c.used ? t().codeUsed : t().codeUnused}
+                        </span>
+                      </div>
+                      <div class="text-xs text-gray-600 mt-0.5">👤 ${escapeHtml(stu ? stu.name : c.username)} (<span class="font-mono">${escapeHtml(c.username)}</span>) • ${escapeHtml(c.createdAt)}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button data-copy="${escapeHtml(c.code)}" class="px-3 py-1.5 rounded-xl bg-purple-100 text-purple-700 text-xs font-bold">${t().copyBtn}</button>
+                      ${!c.used ? `<a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-green-500 text-white text-xs font-bold">📲 ${t().sendCodeWa}</a>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminSubmissionsTab() {
+      return `
+        <div class="iv-card p-5 space-y-4">
+          <h3 class="text-lg font-extrabold text-purple-800">✅ ${t().adminTabs.submissions}</h3>
+          ${state.submissions.length === 0 ? `<p class="text-sm text-gray-500 text-center py-6">${t().noSubmissions}</p>` : `
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right border-collapse">
+                <thead>
+                  <tr class="bg-pink-50 text-pink-900 border-b-2 border-pink-200">
+                    <th class="p-3">${t().colName}</th>
+                    <th class="p-3">${t().folders.homework}</th>
+                    <th class="p-3">${t().hwScoreLabel}</th>
+                    <th class="p-3">التاريخ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-pink-100">
+                  ${state.submissions.slice().reverse().map(sub => `
+                    <tr>
+                      <td class="p-3 font-bold">${escapeHtml(sub.studentName)} <span class="font-mono text-xs text-purple-600">(${escapeHtml(sub.username)})</span></td>
+                      <td class="p-3">${escapeHtml(sub.materialTitle)}</td>
+                      <td class="p-3 font-extrabold text-green-700">${sub.score} / ${sub.maxScore}</td>
+                      <td class="p-3 text-xs text-gray-500">${escapeHtml(sub.submittedAt)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderAdminHostingTab() {
+      const sqlSnippet = `-- Supabase SQL Schema for עבריסטה Academy
+create table if not exists students (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  username text unique not null,
+  password text not null,
+  university text,
+  status text default 'student',
+  level text default 'A1',
+  active boolean default true,
+  submitted_count int default 0,
+  device_id text,
+  created_at timestamptz default now()
+);
+
+create table if not exists materials (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  folder text not null,
+  type text not null,
+  levels text[] default '{}',
+  usernames text[] default '{}',
+  content text not null,
+  max_score int default 10,
+  created_at timestamptz default now()
+);
+
+create table if not exists one_time_codes (
+  code text primary key,
+  username text not null,
+  used boolean default false,
+  created_at timestamptz default now()
+);`;
+
+      return `
+        <div class="iv-card p-5 space-y-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-purple-800 mb-1">☁️ ${t().hostingTitle}</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">${t().hostingDesc}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <div class="bg-pink-50 border border-pink-200 rounded-2xl p-4">
+              <div class="font-extrabold text-pink-700 mb-1">1️⃣ GitHub</div>
+              <p class="text-xs text-gray-700">ارفع ملف <code>index.html</code> في الريبو الخاص بك (<code>IvristaAcademy</code>).</p>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+              <div class="font-extrabold text-purple-700 mb-1">2️⃣ Vercel (مجاني)</div>
+              <p class="text-xs text-gray-700">اربط الريبو بـ Vercel وسيعمل الموقع أونلاين فوراً بشهادة أمان HTTPS.</p>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-2xl p-4">
+              <div class="font-extrabold text-green-700 mb-1">3️⃣ Supabase (مجاني)</div>
+              <p class="text-xs text-gray-700">انسخ كود SQL أدناه وشغّله لحفظ بيانات الطلاب والملفات أونلاين لكل الأجهزة.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="exportJsonBtn" class="iv-btn px-4 py-2 rounded-xl bg-purple-600 text-white text-xs sm:text-sm font-bold">⬇️ ${t().exportJsonBtn}</button>
+            <label class="iv-btn px-4 py-2 rounded-xl bg-pink-100 text-pink-800 text-xs sm:text-sm font-bold cursor-pointer">
+              ⬆️ ${t().importJsonBtn}
+              <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="copySqlBtn" class="iv-btn px-4 py-2 rounded-xl bg-gray-800 text-white text-xs sm:text-sm font-bold">📋 ${t().copySqlBtn}</button>
+            <button id="resetDemoBtn" class="iv-btn px-4 py-2 rounded-xl bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold">🔄 ${t().resetDemoBtn}</button>
+          </div>
+
+          <pre dir="ltr" class="bg-slate-900 text-green-300 text-xs p-4 rounded-2xl overflow-x-auto leading-relaxed">${escapeHtml(sqlSnippet)}</pre>
+        </div>
+      `;
+    }
+
+    function bindAdminEvents() {
+      document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          session.adminTab = btn.getAttribute('data-admin-tab');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
+      });
+
+      if (session.adminTab === 'students') {
+        document.getElementById('stuSearchInput').addEventListener('input', e => {
+          session.searchQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const ni = document.getElementById('stuSearchInput');
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        });
+        document.getElementById('stuLevelFilter').addEventListener('change', e => {
+          session.levelFilter = e.target.value;
+          render();
+        });
+        document.getElementById('openAddStudentBtn').addEventListener('click', () => openStudentModal(null));
+        document.querySelectorAll('[data-preview-stu]').forEach(b => {
+          b.addEventListener('click', () => {
+            session.previewStudentUsername = b.getAttribute('data-preview-stu');
+            render();
+          });
+        });
+        document.querySelectorAll('[data-toggle-stu]').forEach(b => {
+          b.addEventListener('click', () => {
+            const s = state.students.find(x => x.id === b.getAttribute('data-toggle-stu'));
+            if (s) { s.active = !s.active; saveState(); sbUpsert('students', studentToDb(s), 'id'); showToast(t().savedToast); render(); }
+          });
+        });
+        document.querySelectorAll('[data-reset-dev]').forEach(b => {
+          b.addEventListener('click', () => {
+            const s = state.students.find(x => x.id === b.getAttribute('data-reset-dev'));
+            if (s) { s.deviceId = ''; saveState(); sbUpsert('students', studentToDb(s), 'id'); showToast(t().deviceResetToast); render(); }
+          });
+        });
+        document.querySelectorAll('[data-edit-stu]').forEach(b => {
+          b.addEventListener('click', () => {
+            const s = state.students.find(x => x.id === b.getAttribute('data-edit-stu'));
+            if (s) openStudentModal(s);
+          });
+        });
+        document.querySelectorAll('[data-del-stu]').forEach(b => {
+          b.addEventListener('click', () => {
+            const id = b.getAttribute('data-del-stu');
+            openConfirmModal(() => {
+              state.students = state.students.filter(x => x.id !== id);
+              saveState();
+              sbDelete('students', 'id', id);
+              showToast(t().deletedToast);
+              render();
+            });
+          });
+        });
+      }
+
+      if (session.adminTab === 'materials') {
+        document.getElementById('openAddMaterialBtn').addEventListener('click', openAddMaterialModal);
+        document.querySelectorAll('[data-open-mat]').forEach(b => {
+          b.addEventListener('click', () => {
+            const m = state.materials.find(x => x.id === b.getAttribute('data-open-mat'));
+            if (m) openMaterial(m, { name: 'Admin Preview', username: 'admin' });
+          });
+        });
+        document.querySelectorAll('[data-del-mat]').forEach(b => {
+          b.addEventListener('click', () => {
+            const id = b.getAttribute('data-del-mat');
+            openConfirmModal(() => {
+              state.materials = state.materials.filter(x => x.id !== id);
+              saveState();
+              sbDelete('materials', 'id', id);
+              showToast(t().deletedToast);
+              render();
+            });
+          });
+        });
+      }
+
+      if (session.adminTab === 'codes') {
+        document.getElementById('generateOneTimeCodeBtn').addEventListener('click', () => {
+          const uname = document.getElementById('codeStudentSelect').value;
+          const code = generateOneTimeCode();
+          state.oneTimeCodes.push({ code, username: uname, createdAt: nowStr(), used: false });
+          saveState();
+          sbUpsert('one_time_codes', { code, username: uname, used: false }, 'code');
+          spawnBows();
+          showToast(t().savedToast + ' ' + code);
+          render();
+        });
+      }
+
+      if (session.adminTab === 'hosting') {
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'ivrista_backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        document.getElementById('importJsonInput').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed.students && parsed.materials) {
+                state = parsed;
+                saveState();
+                showToast(t().savedToast);
+                render();
+              }
+            } catch (err) {
+              showToast('JSON error');
+            }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById('copySqlBtn').addEventListener('click', () => {
+          const pre = document.querySelector('pre');
+          if (pre) copyText(pre.textContent);
+        });
+        document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          openConfirmModal(() => {
+            state = getDefaultState();
+            saveState();
+            showToast(t().savedToast);
+            render();
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // STUDENT VIEW (PROFILE + LEVEL/USER ASSIGNED FOLDERS)
+    // =========================================================================
+    function renderStudentView(student, isAdminPreview) {
+      if (!student) return `<div class="iv-card p-6 text-center">${t().noItems}</div>`;
+      const visible = state.materials.filter(m => {
+        const byLevel = Array.isArray(m.levels) && m.levels.includes(student.level);
+        const byUser = Array.isArray(m.usernames) && m.usernames.includes(student.username);
+        const inFolder = session.studentFolder === 'all' || m.folder === session.studentFolder;
+        return (byLevel || byUser) && inFolder;
+      });
+
+      return `
+        <div class="space-y-5">
+          ${isAdminPreview ? `
+            <div class="bg-purple-100 border-2 border-purple-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-sm font-extrabold text-purple-800">
+                <span>👁️</span> ${t().filterAdminStudent}
+                <select id="adminPreviewSelect" class="px-3 py-1 rounded-xl border border-purple-300 bg-white text-sm">
+                  ${state.students.map(s => `<option value="${escapeHtml(s.username)}" ${s.username === student.username ? 'selected' : ''}>${escapeHtml(s.name)} (${s.level})</option>`).join('')}
+                </select>
+              </div>
+              <button id="exitPreviewBtn" class="px-3 py-1 rounded-xl bg-purple-700 text-white text-xs font-bold">${t().backToAdmin}</button>
+            </div>
+          ` : ''}
+
+          <!-- Student Profile Card -->
+          <div class="iv-card p-5 sm:p-6 iv-gradient-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl iv-gradient text-white text-3xl font-extrabold flex items-center justify-center shadow-lg shrink-0">
+                ${escapeHtml(student.name.charAt(0))}
+              </div>
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-purple-900">${escapeHtml(student.name)}</h2>
+                <div class="text-xs sm:text-sm text-purple-700 font-semibold mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>👤 <strong class="font-mono">${escapeHtml(student.username)}</strong></span>
+                  <span>🎓 ${escapeHtml(student.university || '—')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white text-pink-700 font-bold text-xs border border-pink-200">
+                    ${student.status === 'graduate' ? t().graduateRole : t().studentRole}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="bg-white rounded-2xl px-4 py-2.5 text-center border-2 border-purple-200 shadow-sm">
+                <div class="text-xl font-extrabold text-purple-700">${student.level}</div>
+                <div class="text-[11px] font-bold text-gray-500">${t().levelLabel}</div>
+              </div>
+              <div class="bg-white rounded-2xl px-4 py-2.5 text-center border-2 border-amber-200 shadow-sm">
+                <div class="text-xl font-extrabold text-amber-600">${student.submittedCount || 0} 🏆</div>
+                <div class="text-[11px] font-bold text-gray-500">${t().hwDoneLabel}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Folders Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'all', icon: '📂', label: t().folderAll },
+              { id: 'homework', icon: '📝', label: t().folders.homework },
+              { id: 'exam', icon: '🎯', label: t().folders.exam },
+              { id: 'study', icon: '📖', label: t().folders.study }
+            ].map(f => `
+              <button data-stu-folder="${f.id}" class="iv-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-extrabold border-2 flex items-center gap-1.5 ${
+                session.studentFolder === f.id
+                  ? 'iv-gradient text-white border-transparent shadow'
+                  : 'bg-white text-purple-800 border-pink-100 hover:bg-pink-50'
+              }">
+                <span>${f.icon}</span> ${f.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Content Grid (ZERO file extensions shown!) -->
+          ${visible.length === 0 ? `
+            <div class="iv-card p-10 text-center text-gray-500 font-bold">${t().noItems}</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${visible.map(m => {
+                const b = typeBadge(m.type);
+                const submitted = state.submissions.some(sub => sub.username === student.username && sub.materialId === m.id);
+                return `
+                  <div class="iv-card p-5 flex flex-col justify-between gap-4 hover:border-pink-400 transition">
+                    <div class="flex items-start gap-3">
+                      <div class="w-12 h-12 rounded-2xl border-2 flex items-center justify-center text-2xl shrink-0 ${b.color}">
+                        ${b.icon}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                          <span class="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[11px] font-bold">${t().folders[m.folder]}</span>
+                          ${submitted ? `<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-bold">✅ ${t().submittedBadge}</span>` : ''}
+                        </div>
+                        <h3 class="font-extrabold text-gray-800 text-base leading-snug">${escapeHtml(m.title)}</h3>
+                      </div>
+                    </div>
+                    <button data-stu-open="${escapeHtml(m.id)}" class="iv-btn w-full py-2.5 rounded-xl iv-gradient text-white font-extrabold text-sm shadow">
+                      ${m.type === 'youtube' ? '▶️ ' + t().openYoutube : '👁️ ' + t().openBtn}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function bindStudentEvents(student) {
+      const sel = document.getElementById('adminPreviewSelect');
+      if (sel) sel.addEventListener('change', e => { session.previewStudentUsername = e.target.value; render(); });
+      const ex = document.getElementById('exitPreviewBtn');
+      if (ex) ex.addEventListener('click', () => { session.previewStudentUsername = null; render(); });
+
+      document.querySelectorAll('[data-stu-folder]').forEach(b => {
+        b.addEventListener('click', () => {
+          session.studentFolder = b.getAttribute('data-stu-folder');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-stu-open]').forEach(b => {
+        b.addEventListener('click', () => {
+          const m = state.materials.find(x => x.id === b.getAttribute('data-stu-open'));
+          if (m) openMaterial(m, student);
+        });
+      });
+    }
+
+    // =========================================================================
+    // PROTECTED VIEWER + FULLSCREEN + WHATSAPP HOMEWORK SUBMISSION
+    // =========================================================================
+    function openMaterial(material, student) {
+      if (material.type === 'youtube') {
+        window.open(material.content, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      session.activeMaterial = material;
+      session.activeStudent = student;
+      session.currentScore = material.maxScore || 10;
+
+      const b = typeBadge(material.type);
+      document.getElementById('viewerIcon').textContent = b.icon;
+      document.getElementById('viewerTitle').textContent = material.title;
+      document.getElementById('viewerMeta').textContent = `${t().folders[material.folder]} • עבריסטה`;
+
+      // Watermark
+      const wm = document.getElementById('watermarkLayer');
+      const label = `${student ? student.name : 'Student'} • ${student ? student.username : ''} • עבריסטה`;
+      wm.innerHTML = Array.from({ length: 12 }).map(() => `<div class="watermark-text">${escapeHtml(label)}</div>`).join('');
+
+      // Mount content cleanly without showing any extension or download button
+      const mount = document.getElementById('viewerContentMount');
+      mount.innerHTML = '';
+
+      if (material.type === 'html') {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'w-full h-full flex-1 border-0 bg-white';
+        iframe.setAttribute('sandbox', 'allow-scripts allow-forms');
+        iframe.srcdoc = material.content;
+        mount.appendChild(iframe);
+      } else if (material.type === 'pdf') {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'w-full h-full flex-1 border-0 bg-white';
+        iframe.src = material.content + (material.content.includes('#') ? '' : '#toolbar=0&navpanes=0&scrollbar=1');
+        mount.appendChild(iframe);
+      } else if (material.type === 'record') {
+        mount.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center p-6 text-center gap-4">
+            <div class="text-7xl">🎧</div>
+            <h3 class="text-xl font-extrabold text-purple-800">${escapeHtml(material.title)}</h3>
+            <audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false;" class="w-full max-w-md shadow-md rounded-full">
+              <source src="${escapeHtml(material.content)}" />
+            </audio>
+            <p class="text-xs text-gray-500 font-semibold">🔒 ${t().protectionWarn}</p>
+          </div>
+        `;
+      }
+
+      // Show Homework WhatsApp submission bar for homework folder
+      const hwBar = document.getElementById('viewerHomeworkBar');
+      const topWaBtn = document.getElementById('viewerSubmitWaBtn');
+      if (material.folder === 'homework') {
+        hwBar.classList.remove('hidden');
+        topWaBtn.classList.remove('hidden');
+        document.getElementById('viewerSubmitWaText').textContent = t().sendHwWa;
+        document.getElementById('hwScoreLabel').textContent = t().hwScoreLabel;
+        document.getElementById('hwSendNowText').textContent = t().hwSendNow;
+        document.getElementById('hwScoreInput').value = material.maxScore || 10;
+        document.getElementById('hwMaxLabel').textContent = `/ ${material.maxScore || 10}`;
+      } else {
+        hwBar.classList.add('hidden');
+        topWaBtn.classList.add('hidden');
+      }
+
+      document.getElementById('viewerFullscreenText').textContent = t().fullscreen;
+      document.getElementById('viewerShell').classList.remove('is-fullscreen');
+      document.getElementById('viewerOverlay').classList.remove('hidden');
+    }
+
+    function submitHomeworkToWhatsApp() {
+      const m = session.activeMaterial;
+      const stu = session.activeStudent;
+      if (!m || !stu) return;
+      const scoreVal = parseFloat(document.getElementById('hwScoreInput').value) || 0;
+      const maxVal = m.maxScore || 10;
+
+      // Update profile score count if real student
+      const realStu = state.students.find(s => s.username === stu.username);
+      if (realStu) {
+        realStu.submittedCount = (realStu.submittedCount || 0) + 1;
+        state.submissions.push({
+          id: 'sub_' + Date.now(),
+          username: realStu.username,
+          studentName: realStu.name,
+          materialId: m.id,
+          materialTitle: m.title,
+          score: scoreVal,
+          maxScore: maxVal,
+          submittedAt: nowStr()
+        });
+        const newSub = state.submissions[state.submissions.length - 1];
+        saveState();
+        sbUpsert('students', studentToDb(realStu), 'id');
+        if (newSub) sbUpsert('submissions', { id: newSub.id, username: newSub.username, student_name: newSub.studentName, material_id: newSub.materialId, material_title: newSub.materialTitle, score: newSub.score, max_score: newSub.maxScore }, 'id');
+      }
+
+      const msg = encodeURIComponent(
+        `تسليم واجب — أكاديمية עבריסטה 🎀\nالاسم: ${stu.name}\nاليوزر: ${stu.username}\nالواجب: ${m.title}\nالدرجة / السكور: ${scoreVal} / ${maxVal}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      spawnBows();
+      showToast(t().hwSentToast);
+      render();
+    }
+
+    document.getElementById('viewerCloseBtn').addEventListener('click', () => {
+      document.getElementById('viewerOverlay').classList.add('hidden');
+      document.getElementById('viewerContentMount').innerHTML = '';
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById('viewerFullscreenBtn').addEventListener('click', () => {
+      const shell = document.getElementById('viewerShell');
+      const isFs = shell.classList.toggle('is-fullscreen');
+      document.getElementById('viewerFullscreenText').textContent = isFs ? t().exitFullscreen : t().fullscreen;
+      if (isFs && shell.requestFullscreen) {
+        shell.requestFullscreen().catch(() => {});
+      } else if (!isFs && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.getElementById('hwSendNowBtn').addEventListener('click', submitHomeworkToWhatsApp);
+    document.getElementById('viewerSubmitWaBtn').addEventListener('click', submitHomeworkToWhatsApp);
+
+    // =========================================================================
+    // MODALS (CREATE/EDIT STUDENT, ADD MATERIAL, CONFIRM)
+    // =========================================================================
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+
+    function openConfirmModal(onConfirm) {
+      openModal(t().confirmDeleteTitle, `
+        <p class="text-sm text-gray-700 mb-5">${t().confirmDeleteDesc}</p>
+        <div class="flex items-center justify-end gap-2">
+          <button id="confCancel" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm">${t().cancelBtn}</button>
+          <button id="confYes" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm">${t().confirmBtn}</button>
+        </div>
+      `);
+      document.getElementById('confCancel').addEventListener('click', closeModal);
+      document.getElementById('confYes').addEventListener('click', () => { closeModal(); onConfirm(); });
+    }
+
+    function openStudentModal(existing) {
+      const autoPass = existing ? existing.password : generatePassword();
+      openModal(existing ? t().editStudentTitle : t().createStudentTitle, `
+        <form id="stuForm" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().fullNameLabel}</label>
+            <input id="sfName" required value="${escapeHtml(existing ? existing.name : '')}" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().usernameLabel}</label>
+              <input id="sfUser" required ${existing ? 'readonly' : ''} value="${escapeHtml(existing ? existing.username : '')}" placeholder="ahmed_a1" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 font-mono ${existing ? 'bg-gray-100' : ''}" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().passwordLabel}</label>
+              <div class="flex gap-1.5">
+                <input id="sfPass" required value="${escapeHtml(autoPass)}" class="flex-1 px-3 py-2 rounded-xl border-2 border-purple-200 font-mono font-bold text-purple-800" />
+                <button type="button" id="sfGenPass" class="px-2.5 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-extrabold">🎲</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().univLabel}</label>
+              <input id="sfUniv" value="${escapeHtml(existing ? existing.university : '')}" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().statusLabel}</label>
+              <select id="sfStatus" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 bg-white font-bold">
+                <option value="student" ${!existing || existing.status === 'student' ? 'selected' : ''}>${t().studentRole}</option>
+                <option value="graduate" ${existing && existing.status === 'graduate' ? 'selected' : ''}>${t().graduateRole}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().levelLabel}</label>
+              <select id="sfLevel" class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 bg-white font-extrabold">
+                ${LEVELS.map(lv => `<option value="${lv}" ${existing && existing.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().notesLabel}</label>
+            <input id="sfNotes" value="${escapeHtml(existing ? existing.notes : '')}" class="w-full px-3 py-2 rounded-xl border-2 border-pink-100" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-pink-100">
+            <button type="button" id="sfCancel" class="px-4 py-2 rounded-xl bg-gray-100 font-bold">${t().cancelBtn}</button>
+            <button type="submit" class="px-5 py-2 rounded-xl iv-gradient text-white font-extrabold shadow">${t().saveBtn}</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('sfGenPass').addEventListener('click', () => {
+        document.getElementById('sfPass').value = generatePassword();
+      });
+      document.getElementById('sfCancel').addEventListener('click', closeModal);
+      document.getElementById('stuForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('sfName').value.trim();
+        const username = document.getElementById('sfUser').value.trim();
+        const password = document.getElementById('sfPass').value.trim();
+        const university = document.getElementById('sfUniv').value.trim();
+        const status = document.getElementById('sfStatus').value;
+        const level = document.getElementById('sfLevel').value;
+        const notes = document.getElementById('sfNotes').value.trim();
+
+        if (existing) {
+          existing.name = name; existing.password = password; existing.university = university;
+          existing.status = status; existing.level = level; existing.notes = notes;
+        } else {
+          if (state.students.some(s => s.username.toLowerCase() === username.toLowerCase())) {
+            showToast('اليوزر مستخدم بالفعل!');
+            return;
+          }
+          state.students.push({
+            id: 'stu_' + Date.now(), name, username, password, university, status, level,
+            active: true, submittedCount: 0, deviceId: '', notes
+          });
+        }
+        saveState();
+        const savedStu = existing || state.students[state.students.length - 1];
+        if (savedStu) sbUpsert('students', studentToDb(savedStu), 'id');
+        closeModal();
+        spawnBows();
+        showToast(t().savedToast);
+        render();
+      });
+    }
+
+    function openAddMaterialModal() {
+      let uploadedContent = '';
+      openModal(t().addMaterialTitle, `
+        <form id="matForm" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().lessonTitleLabel}</label>
+            <input id="mfTitle" required placeholder="مثال: واجب الضمائر — الدرس الثاني" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().folderLabel}</label>
+              <select id="mfFolder" class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 bg-white font-bold">
+                <option value="homework">${t().folders.homework}</option>
+                <option value="exam">${t().folders.exam}</option>
+                <option value="study">${t().folders.study}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().typeLabel}</label>
+              <select id="mfType" class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 bg-white font-bold">
+                <option value="html">HTML (درس / واجب / امتحان)</option>
+                <option value="pdf">PDF</option>
+                <option value="record">Record (صوت)</option>
+                <option value="youtube">YouTube (رابط خارجي)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="mfScoreWrap">
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().maxScoreLabel}</label>
+            <input id="mfMaxScore" type="number" min="1" max="100" value="10" class="w-28 px-3 py-1.5 rounded-xl border-2 border-pink-200 font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().assignLevelsLabel}</label>
+            <div class="flex flex-wrap gap-2">
+              ${LEVELS.map(lv => `
+                <label class="px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-purple-50 text-purple-800 font-extrabold text-xs cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" name="mfLevels" value="${lv}" ${lv === 'A1' ? 'checked' : ''} class="accent-purple-600" /> ${lv}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().assignUsersLabel}</label>
+            <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 bg-pink-50/60 rounded-xl border border-pink-100">
+              ${state.students.map(s => `
+                <label class="px-2.5 py-1 rounded-full bg-white border border-pink-200 text-xs font-bold cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" name="mfUsers" value="${escapeHtml(s.username)}" class="accent-pink-600" /> ${escapeHtml(s.username)}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="mfFileWrap" class="space-y-2">
+            <label class="block text-xs font-bold text-gray-700">${t().uploadFileLabel}</label>
+            <input id="mfFileInput" type="file" accept=".html,.htm,.pdf,.mp3,.wav,.m4a,.ogg" class="w-full text-xs" />
+            <div id="mfPasteWrap">
+              <label class="block text-xs font-bold text-gray-700 mb-1">${t().pasteHtmlLabel}</label>
+              <textarea id="mfHtmlText" rows="4" placeholder="<!DOCTYPE html>..." class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 font-mono text-xs" dir="ltr"></textarea>
+            </div>
+          </div>
+
+          <div id="mfYtWrap" class="hidden">
+            <label class="block text-xs font-bold text-gray-700 mb-1">${t().youtubeUrlLabel}</label>
+            <input id="mfYtUrl" type="url" placeholder="https://youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-xl border-2 border-pink-200" dir="ltr" />
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-pink-100">
+            <button type="button" id="mfCancel" class="px-4 py-2 rounded-xl bg-gray-100 font-bold">${t().cancelBtn}</button>
+            <button type="submit" class="px-5 py-2 rounded-xl iv-gradient text-white font-extrabold shadow">${t().saveBtn}</button>
+          </div>
+        </form>
+      `);
+
+      const typeSel = document.getElementById('mfType');
+      const syncTypeUi = () => {
+        const tp = typeSel.value;
+        document.getElementById('mfYtWrap').classList.toggle('hidden', tp !== 'youtube');
+        document.getElementById('mfFileWrap').classList.toggle('hidden', tp === 'youtube');
+        document.getElementById('mfPasteWrap').classList.toggle('hidden', tp !== 'html');
+      };
+      typeSel.addEventListener('change', syncTypeUi);
+      syncTypeUi();
+
+      document.getElementById('mfFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        if (typeSel.value === 'html') {
+          reader.onload = ev => { uploadedContent = ev.target.result; document.getElementById('mfHtmlText').value = uploadedContent; };
+          reader.readAsText(file);
+        } else {
+          reader.onload = ev => { uploadedContent = ev.target.result; showToast('تم تحميل الملف بنجاح!'); };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.getElementById('mfCancel').addEventListener('click', closeModal);
+      document.getElementById('matForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('mfTitle').value.trim();
+        const folder = document.getElementById('mfFolder').value;
+        const type = typeSel.value;
+        const maxScore = parseInt(document.getElementById('mfMaxScore').value, 10) || 10;
+        const levels = Array.from(document.querySelectorAll('input[name="mfLevels"]:checked')).map(x => x.value);
+        const usernames = Array.from(document.querySelectorAll('input[name="mfUsers"]:checked')).map(x => x.value);
+        let content = '';
+        if (type === 'youtube') content = document.getElementById('mfYtUrl').value.trim();
+        else if (type === 'html') content = document.getElementById('mfHtmlText').value.trim() || uploadedContent || SAMPLE_HTML_STUDY;
+        else content = uploadedContent;
+
+        if (!content) {
+          showToast('برجاء رفع الملف أو إدخال الرابط أولاً.');
+          return;
+        }
+        const newMat = {
+          id: 'mat_' + Date.now(), title, folder, type, levels, usernames, content, maxScore,
+          createdAt: nowStr().slice(0, 10)
+        };
+        state.materials.unshift(newMat);
+        saveState();
+        sbUpsert('materials', materialToDb(newMat), 'id');
+        closeModal();
+        spawnBows();
+        showToast(t().savedToast);
+        render();
+      });
+    }
+
+    // =========================================================================
+    // HEADER GLOBAL CONTROLS
+    // =========================================================================
+    document.getElementById('brandLogoBtn').addEventListener('click', spawnBows);
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      session.lang = session.lang === 'ar' ? 'he' : 'ar';
+      render();
+    });
+
+    document.getElementById('switchViewBtn').addEventListener('click', () => {
+      if (session.previewStudentUsername) session.previewStudentUsername = null;
+      else session.previewStudentUsername = state.students[0] ? state.students[0].username : null;
+      render();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      session.role = 'guest';
+      session.currentUsername = null;
+      session.previewStudentUsername = null;
+      session.pendingNewDeviceUser = null;
+      render();
+    });
+
+    // Initial render + live Supabase cloud sync
+    render();
+    syncFromCloud();
+  </script>
+</body>
+</html>
